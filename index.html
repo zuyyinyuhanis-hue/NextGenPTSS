@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NextGen PTSS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- jQuery + JQM -->
+  <link rel="stylesheet" href="jquery.mobile-1.4.5.min.css">
+  <script src="jquery-2.1.0.min.js"></script>
+  <script src="jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+
+<!-- Homepage -->
+<div data-role="page" id="home">
+  <div data-role="header">
+    <h1>NextGen PTSS</h1>
+    <a href="#menu" data-icon="bars" data-iconpos="notext">Menu</a>
+  </div>
+  <div data-role="content">
+    <h1>Welcome to NextGen PTSS</h1> 
+    <h2>Your Centralized Campus Info Hub</h2>
+    <p>Explore event updates, student activities, accommodation details, and learning resources all in one place.</p>
+      <div data-role="content">
+    <p>Now it's time for student book their room for next semester:</p>
+    <!-- Responsive image -->
+    <img src="images/news.jpg" alt="Sample" class="ui-responsive" style="max-width:100%; height:auto;">
+
+  </div>
+
+  </div>
+  <div data-role="footer">
+    <h4>&copy; 2026 NextGen PTSS. All rights reserved.</h4>
+    <h4>Developed by Zuyyin | PTSS, Perlis | Phone: 012-3456789</h4>
+  </div>
+</div>
+
+<!-- Information Page -->
+<div data-role="page" id="info">
+  <div data-role="header">
+    <h1>Campus Information</h1>
+    <a href="#home" data-icon="home" data-iconpos="notext">Home</a>
+  </div>
+  <div data-role="content">
+    <ul data-role="listview">
+      <li>Event Announcements</li>
+      <p>We are excited to welcome our new students!</p>
+      <img src="images/mihas.jpg" alt="Sample" class="ui-responsive" style="max-width:100%; height:auto;">
+      <li> Student Activities</li>
+      <li> Accommodation Details</li>
+      <li> Learning Resources</li>
+    </ul>
+     <div data-role="content">
+    <p>Don't forget to follow us on TikTok for the latest updates!</p>
+    <!-- External link -->
+    <a href="https://www.tiktok.com/@jppptss_official?_r=1" rel="external" target="_blank" data-role="button" data-icon="video">
+      JPPPTSS Official TikTok
+    </a>
+    
+    <a href="https://www.tiktok.com/@jpkkptssofficial?_r=1" rel="external" target="_blank" data-role="button" data-icon="video">
+     JPKKPTSS Official TikTok
+    </a>
+  </div>
+  </div>
+  <div data-role="footer">
+    <h4>Stay Connected with PTSS</h4>
+    <h4>&copy; 2026 NextGen PTSS. All rights reserved.</h4>
+     <h4>Developed by Zuyyin | PTSS, Perlis | Phone: 012-3456789</h4>
+  </div>
+</div>
+
+<!-- Form Page -->
+<div data-role="page" id="form">
+  <div data-role="header">
+    <h1>Report Form</h1>
+    <a href="#home" data-icon="home" data-iconpos="notext">Home</a>
+  </div>
+  <div data-role="content">
+    <form id="regForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="age">Matric Number:</label>
+      <input type="text" id="age" required>
+
+      <label for="gender">Gender:</label>
+      <select id="gender" required>
+        <option value="">Select...</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+
+      <label for="report">Report:</label>
+      <input type="text" id="report" required>
+
+      <button type="submit" data-role="button">Submit</button>
+    </form>
+  </div>
+  <div data-role="footer">
+    <h4>&copy; 2026 NextGen PTSS. All rights reserved.</h4>
+     <h4>Developed by Zuyyin | PTSS, Perlis | Phone: 012-3456789</h4>
+  </div>
+</div>
+
+<!-- Side Menu -->
+<div data-role="page" id="menu">
+  <div data-role="header"><h1>Menu</h1></div>
+  <div data-role="content">
+    <a href="#home" data-role="button">Home Page</a>
+    <a href="#info" data-role="button">Information Page</a>
+    <a href="#form" data-role="button">Report Form</a>
+  </div>
+</div>
+
+<script>
+  // JavaScript Validation
+  $("#regForm").submit(function(e){
+    e.preventDefault();
+    let name = $("#name").val().trim();
+    let email = $("#email").val().trim();
+    let age = $("#age").val();
+    let gender = $("#gender").val();
+    let report = $("#report").val().trim();
+
+    if(!name || !email || !age || !gender || !report){
+      alert("All fields are required!");
+      return false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)){
+      alert("Invalid email format!");
+      return false;
+    }
+
+    alert("Form submitted successfully!");
+  });
+</script>
+
+</body>
+</html>
